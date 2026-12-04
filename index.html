@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bàn Tâm Hồn - Trắc Nghiệm Tính Cách Chuyên Sâu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #f8fafc, #eef2ff, #f1f5f9);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        /* Hiệu ứng chuyển cảnh mượt mà */
+        .fade-slide-enter {
+            animation: fadeSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Hiệu ứng thẻ đáp án */
+        .option-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.12), 0 8px 10px -6px rgba(99, 102, 241, 0.08);
+        }
+        .option-card:active {
+            transform: scale(0.985);
+        }
+
+        /* Hiệu ứng thanh tiến trình & biểu đồ */
+        .progress-fill {
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bar-fill {
+            transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Glassmorphism nhẹ */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Thông báo Toast (Thay thế alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-message">Đã sao chép kết quả vào bộ nhớ tạm!</span>
+        </div>
+    </div>
+
+    <!-- Container Chính -->
+    <main class="w-full max-w-3xl mx-auto">
+
+        <!-- 1. MÀN HÌNH CHÀO MỪNG (INTRO) -->
+        <section id="intro-screen" class="glass-panel rounded-3xl p-7 sm:p-12 shadow-xl shadow-slate-200/60 text-center fade-slide-enter">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-200 mb-6">
+                <!-- Icon La bàn tâm lý -->
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 0v2m0 16v2M2 12h2m16 0h2m-5.64-5.64l-2.12 4.24-4.24 2.12 2.12-4.24 4.24-2.12z"/>
+                </svg>
+            </div>
+
+            <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold tracking-wider uppercase mb-4">
+                Phân Tích Tâm Lý Ứng Dụng • 16 Hình Mẫu
+            </span>
+
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4 leading-tight">
+                Giải Mã Bản Sắc Thật Của Bạn
+            </h1>
+
+            <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+                Không có câu trả lời đúng hay sai—chỉ có phản ứng tự nhiên nhất của bạn. Hãy đi qua <strong>12 tình huống đời thực</strong> để khám phá cấu trúc tư duy, động lực ẩn sâu và những điểm mù tâm lý của chính mình.
+            </p>
+
+            <!-- 4 Trục đo lường tóm tắt -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-9 text-left">
+                <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100">
+                    <div class="text-xs font-bold text-indigo-600 uppercase mb-1">Năng Lượng</div>
+                    <div class="text-xs text-slate-600">Hướng ngoại & Hướng nội</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100">
+                    <div class="text-xs font-bold text-violet-600 uppercase mb-1">Nhận Thức</div>
+                    <div class="text-xs text-slate-600">Thực tế & Trực giác</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100">
+                    <div class="text-xs font-bold text-rose-600 uppercase mb-1">Quyết Định</div>
+                    <div class="text-xs text-slate-600">Lý trí & Cảm xúc</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100">
+                    <div class="text-xs font-bold text-emerald-600 uppercase mb-1">Lối Sống</div>
+                    <div class="text-xs text-slate-600">Nguyên tắc & Linh hoạt</div>
+                </div>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold text-base shadow-lg shadow-indigo-200 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                <span>Bắt Đầu Hành Trình</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </button>
+            <p class="text-xs text-slate-400 mt-4">Thời gian hoàn thành: ~2 phút • Chọn theo phản xạ đầu tiên của bạn</p>
+        </section>
+
+        <!-- 2. MÀN HÌNH CÂU HỎI (QUIZ) -->
+        <section id="quiz-screen" class="hidden glass-panel rounded-3xl p-6 sm:p-10 shadow-xl shadow-slate-200/60">
+            <!-- Header tiến trình -->
+            <div class="mb-7">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-500 mb-2.5">
+                    <span id="question-counter" class="text-indigo-600">Câu hỏi 1 / 12</span>
+                    <span id="axis-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">Trục Năng Lượng</span>
+                    <span id="progress-percent">8%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="progress-fill h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" style="width: 8.33%"></div>
+                </div>
+            </div>
+
+            <!-- Vùng nội dung câu hỏi có hiệu ứng chuyển động -->
+            <div id="question-container" class="fade-slide-enter">
+                <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400" id="situation-context">
+                    Tình huống thực tế
+                </div>
+                <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-6">
+                    <!-- Nội dung câu hỏi sẽ được render tại đây -->
+                </h2>
+
+                <!-- Danh sách lựa chọn -->
+                <div id="options-list" class="space-y-3.5">
+                    <!-- Các thẻ lựa chọn sẽ được render tại đây -->
+                </div>
+            </div>
+
+            <!-- Thanh điều hướng phía dưới -->
+            <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
+                <button id="prev-btn" onclick="prevQuestion()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <span>Câu trước</span>
+                </button>
+
+                <span class="text-xs text-slate-400 hidden sm:inline">Chọn một phương án để tiếp tục</span>
+            </div>
+        </section>
+
+        <!-- 3. MÀN HÌNH KẾT QUẢ TOÀN DIỆN (RESULT) -->
+        <section id="result-screen" class="hidden space-y-6 fade-slide-enter">
+            <!-- Thẻ Tổng Quan Hình Mẫu -->
+            <div class="glass-panel rounded-3xl p-7 sm:p-10 shadow-xl shadow-slate-200/60 relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 bg-gradient-to-br from-indigo-100 to-violet-100 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <span id="result-group-tag" class="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+                            Nhóm Nhà Phân Tích
+                        </span>
+                        <span id="result-code-badge" class="px-3.5 py-1 rounded-full bg-slate-900 text-white text-xs font-mono font-bold tracking-widest">
+                            INTJ
+                        </span>
+                    </div>
+
+                    <h1 id="result-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+                        Kiến Trúc Sư Chiến Lược
+                    </h1>
+                    <p id="result-tagline" class="text-indigo-600 font-medium text-base sm:text-lg mb-5">
+                        "Tư duy sắc bén, nhìn xa trông rộng và luôn có kế hoạch cho mọi kịch bản."
+                    </p>
+
+                    <div class="p-5 rounded-2xl bg-slate-50/90 border border-slate-100 text-slate-700 leading-relaxed text-sm sm:text-base" id="result-core">
+                        <!-- Cốt lõi tính cách -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biểu Đồ 4 Trục Tính Cách -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-lg shadow-slate-200/50">
+                <h3 class="text-lg font-bold text-slate-900 mb-5 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <span>Phổ Tỷ Lệ 4 Trục Tâm Lý</span>
+                </h3>
+
+                <div id="axes-bars" class="space-y-5">
+                    <!-- 4 thanh biểu đồ sẽ được render bằng JS -->
+                </div>
+            </div>
+
+            <!-- Phân Tích Chiều Sâu: Điểm Mạnh & Điểm Mù -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Điểm Mạnh -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 shadow-lg shadow-slate-200/50">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Điểm Mạnh Nổi Bật</h3>
+                    </div>
+                    <ul id="result-strengths" class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                        <!-- Danh sách điểm mạnh -->
+                    </ul>
+                </div>
+
+                <!-- Điểm Mù Tâm Lý -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 shadow-lg shadow-slate-200/50">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Điểm Mù Tâm Lý</h3>
+                    </div>
+                    <ul id="result-blindspots" class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                        <!-- Danh sách điểm mù -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Công Việc & Mối Quan Hệ -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-lg shadow-slate-200/50 space-y-6">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                        <span>Trong Công Việc & Sự Nghiệp</span>
+                    </h3>
+                    <p id="result-work" class="text-sm sm:text-base text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <div class="border-t border-slate-100 pt-5">
+                    <h3 class="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        <span>Trong Mối Quan Hệ & Giao Tiếp</span>
+                    </h3>
+                    <p id="result-relationships" class="text-sm sm:text-base text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <!-- Lời khuyên thực tế -->
+                <div class="p-5 rounded-2xl bg-gradient-to-r from-indigo-50 to-violet-50 border border-indigo-100/80">
+                    <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1.5">
+                        Lời Khuyên Thực Tế Dành Cho Bạn
+                    </div>
+                    <p id="result-advice" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Các Nút Hành Động -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2 pb-8">
+                <button onclick="copyResult()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-lg shadow-slate-300/60 transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                    </svg>
+                    <span>Sao Chép Kết Quả</span>
+                </button>
+
+                <button onclick="restartQuiz()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>Làm Lại Bài Test</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * DỮ LIỆU 12 CÂU HỎI TÌNH HUỐNG THỰC TẾ
+         * Mỗi trục (EI, SN, TF, JP) gồm 3 câu hỏi có trọng số tinh tế giúp tránh kết quả hòa (50/50)
+         * và phản ánh đúng sắc thái tâm lý đời thường.
+         */
+        const QUESTIONS = [
+            // --- TRỤC 1: NĂNG LƯỢNG (E: Hướng ngoại vs I: Hướng nội) ---
+            {
+                id: 1,
+                axis: "EI",
+                axisName: "Trục Năng Lượng",
+                context: "Sau một tuần làm việc căng thẳng",
+                question: "Tối thứ Sáu cuối tuần, khi năng lượng đã cạn kiệt, điều gì thực sự giúp bạn hồi phục nhanh nhất?",
+                options: [
+                    {
+                        text: "Rủ hội bạn thân đi ăn uống, trò chuyện rôm rả hoặc tham gia một hoạt động sôi nổi để xả stress.",
+                        trait: "E",
+                        weight: 36
+                    },
+                    {
+                        text: "Ở nhà một mình, tắt thông báo điện thoại, đọc sách, xem phim hoặc làm điều mình thích trong yên tĩnh.",
+                        trait: "I",
+                        weight: 36
+                    }
+                ]
+            },
+            {
+                id: 2,
+                axis: "EI",
+                axisName: "Trục Năng Lượng",
+                context: "Trong một buổi tiệc hoặc sự kiện kết nối",
+                question: "Khi bước vào một căn phòng toàn những người chưa từng quen biết, phản ứng tự nhiên của bạn là gì?",
+                options: [
+                    {
+                        text: "Chủ động bắt chuyện với người đứng gần nhất; càng nói chuyện bạn càng thấy hứng khởi và cởi mở.",
+                        trait: "E",
+                        weight: 32
+                    },
+                    {
+                        text: "Tìm một góc quan sát bầu không khí trước, chỉ trò chuyện sâu với 1–2 người thực sự hợp tần số.",
+                        trait: "I",
+                        weight: 32
+                    }
+                ]
+            },
+            {
+                id: 3,
+                axis: "EI",
+                axisName: "Trục Năng Lượng",
+                context: "Khi nảy ra một ý tưởng quan trọng",
+                question: "Khi đang giải quyết một vấn đề hóc búa, cách tư duy nào hiệu quả hơn với bạn?",
+                options: [
+                    {
+                        text: "Nói thành lời và thảo luận trực tiếp với người khác—ý tưởng của bạn sắc nét hơn khi tương tác.",
+                        trait: "E",
+                        weight: 32
+                    },
+                    {
+                        text: "Suy ngẫm thấu đáo trong đầu một mình cho đến khi ý tưởng hoàn chỉnh rồi mới chia sẻ ra ngoài.",
+                        trait: "I",
+                        weight: 32
+                    }
+                ]
+            },
+
+            // --- TRỤC 2: NHẬN THỨC (S: Thực tế vs N: Trực giác) ---
+            {
+                id: 4,
+                axis: "SN",
+                axisName: "Trục Nhận Thức",
+                context: "Khi tiếp nhận một dự án hoặc công việc mới",
+                question: "Điều đầu tiên bạn muốn biết trước khi bắt tay vào làm là gì?",
+                options: [
+                    {
+                        text: "Quy trình cụ thể từng bước, số liệu thực tế, công cụ sẵn có và các tiền lệ đã thành công trước đó.",
+                        trait: "S",
+                        weight: 36
+                    },
+                    {
+                        text: "Bức tranh tổng thể, tầm nhìn dài hạn và những khả năng đột phá mới mẻ mà dự án có thể tạo ra.",
+                        trait: "N",
+                        weight: 36
+                    }
+                ]
+            },
+            {
+                id: 5,
+                axis: "SN",
+                axisName: "Trục Nhận Thức",
+                context: "Trong một cuộc trò chuyện sâu với bạn bè",
+                question: "Chủ đề nào khiến bạn bị cuốn hút và có thể nói hàng giờ không chán?",
+                options: [
+                    {
+                        text: "Những trải nghiệm đời thực, mẹo hữu ích trong cuộc sống, ẩm thực, du lịch hoặc các sự kiện đang diễn ra.",
+                        trait: "S",
+                        weight: 32
+                    },
+                    {
+                        text: "Những ý tưởng trừu tượng, tâm lý con người, viễn cảnh tương lai hoặc ý nghĩa ẩn sau các sự việc.",
+                        trait: "N",
+                        weight: 32
+                    }
+                ]
+            },
+            {
+                id: 6,
+                axis: "SN",
+                axisName: "Trục Nhận Thức",
+                context: "Khi đánh giá độ tin cậy của một thông tin",
+                question: "Bạn có xu hướng đặt niềm tin vào điều gì nhiều hơn?",
+                options: [
+                    {
+                        text: "Những gì mắt thấy tai nghe, bằng chứng rõ ràng và kinh nghiệm thực tiễn đã được kiểm chứng.",
+                        trait: "S",
+                        weight: 32
+                    },
+                    {
+                        text: "Linh cảm bên trong, sự kết nối các manh mối ẩn giấu và những dự đoán về xu hướng sắp tới.",
+                        trait: "N",
+                        weight: 32
+                    }
+                ]
+            },
+
+            // --- TRỤC 3: QUYẾT ĐỊNH (T: Lý trí vs F: Cảm xúc) ---
+            {
+                id: 7,
+                axis: "TF",
+                axisName: "Trục Quyết Định",
+                context: "Khi một người bạn thân mắc sai lầm nghiêm trọng",
+                question: "Người bạn đó tìm đến bạn tâm sự trong tâm trạng rối bời. Bạn sẽ làm gì trước tiên?",
+                options: [
+                    {
+                        text: "Giúp bạn bình tĩnh phân tích nguyên nhân gốc rễ và vạch ra giải pháp thực tế để khắc phục hậu quả.",
+                        trait: "T",
+                        weight: 36
+                    },
+                    {
+                        text: "Lắng nghe, đồng cảm và vỗ về để bạn cảm thấy được thấu hiểu, an ủi trước khi bàn đến chuyện đúng sai.",
+                        trait: "F",
+                        weight: 36
+                    }
+                ]
+            },
+            {
+                id: 8,
+                axis: "TF",
+                axisName: "Trục Quyết Định",
+                context: "Khi buộc phải đưa ra một quyết định khó khăn trong nhóm",
+                question: "Giữa tính công bằng khách quan và sự hòa thuận của tập thể, bạn ưu tiên điều gì hơn?",
+                options: [
+                    {
+                        text: "Sự công bằng, logic và hiệu quả chung—dù quyết định đó có thể làm một vài người phật lòng.",
+                        trait: "T",
+                        weight: 32
+                    },
+                    {
+                        text: "Sự hài hòa và cảm xúc của từng thành viên—cố gắng tìm cách giải quyết để không ai bị tổn thương.",
+                        trait: "F",
+                        weight: 32
+                    }
+                ]
+            },
+            {
+                id: 9,
+                axis: "TF",
+                axisName: "Trục Quyết Định",
+                context: "Khi nhận được lời góp ý thẳng thắn",
+                question: "Nếu ai đó phê bình công việc của bạn với thái độ khá lạnh lùng nhưng lập luận sắc bén, bạn cảm thấy thế nào?",
+                options: [
+                    {
+                        text: "Tách bạch cảm xúc để xem xét tính hợp lý của lời phê bình; nếu đúng, bạn sẵn sàng tiếp thu ngay.",
+                        trait: "T",
+                        weight: 32
+                    },
+                    {
+                        text: "Dù biết họ có lý, bạn vẫn khó tránh khỏi cảm giác chạnh lòng vì cách truyền đạt thiếu sự tế nhị.",
+                        trait: "F",
+                        weight: 32
+                    }
+                ]
+            },
+
+            // --- TRỤC 4: LỐI SỐNG (J: Nguyên tắc vs P: Linh hoạt) ---
+            {
+                id: 10,
+                axis: "JP",
+                axisName: "Trục Lối Sống",
+                context: "Chuẩn bị cho một chuyến du lịch dài ngày",
+                question: "Phong cách chuẩn bị cho những chuyến đi của bạn giống với mô tả nào nhất?",
+                options: [
+                    {
+                        text: "Lên lịch trình chi tiết từng ngày, đặt trước vé và khách sạn để mọi thứ nằm trong tầm kiểm soát.",
+                        trait: "J",
+                        weight: 36
+                    },
+                    {
+                        text: "Chỉ chốt những điểm chính, phần lớn thời gian để ngẫu hứng khám phá tùy theo tâm trạng lúc đó.",
+                        trait: "P",
+                        weight: 36
+                    }
+                ]
+            },
+            {
+                id: 11,
+                axis: "JP",
+                axisName: "Trục Lối Sống",
+                context: "Đối mặt với một hạn chót (Deadline) quan trọng",
+                question: "Thói quen xử lý công việc có thời hạn của bạn thường diễn ra như thế nào?",
+                options: [
+                    {
+                        text: "Chia nhỏ đầu việc và hoàn thành sớm trước hạn để có thời gian rà soát, tránh áp lực phút chót.",
+                        trait: "J",
+                        weight: 32
+                    },
+                    {
+                        text: "Thường bùng nổ năng lượng và sáng tạo mạnh mẽ nhất khi thời hạn đang đến gần.",
+                        trait: "P",
+                        weight: 32
+                    }
+                ]
+            },
+            {
+                id: 12,
+                axis: "JP",
+                axisName: "Trục Lối Sống",
+                context: "Khi kế hoạch bất ngờ bị thay đổi vào phút chót",
+                question: "Bạn cảm thấy thế nào khi một lịch hẹn hoặc kế hoạch đã chốt bỗng nhiên bị xáo trộn?",
+                options: [
+                    {
+                        text: "Khá khó chịu và mất hứng vì mọi sự sắp xếp trước đó bị đảo lộn.",
+                        trait: "J",
+                        weight: 32
+                    },
+                    {
+                        text: "Thích nghi rất nhanh và xem đó là một cơ hội thú vị để trải nghiệm phương án khác.",
+                        trait: "P",
+                        weight: 32
+                    }
+                ]
+            }
+        ];
+
+        /**
+         * DỮ LIỆU PHÂN TÍCH CHUYÊN SÂU CHO 16 NHÓM TÍNH CÁCH
+         */
+        const PERSONALITY_PROFILES = {
+            "INTJ": {
+                title: "Kiến Trúc Sư Chiến Lược",
+                group: "Nhóm Nhà Phân Tích (NT)",
+                tagline: "Tư duy sắc bén, nhìn xa trông rộng và luôn có kế hoạch cho mọi kịch bản.",
+                core: "Bạn sở hữu một bộ óc phân tích độc lập, luôn khao khát tối ưu hóa mọi hệ thống và ý tưởng xung quanh. Bạn không hài lòng với câu trả lời hời hợt mà luôn đào sâu tới bản chất quy luật vận hành của thế giới.",
+                strengths: [
+                    "Khả năng hoạch định chiến lược dài hạn và nhìn thấy rủi ro trước người khác.",
+                    "Tư duy logic độc lập, không dễ bị đám đông hay cảm xúc nhất thời chi phối.",
+                    "Tinh thần tự học cực cao và quyết tâm theo đuổi mục tiêu đến cùng."
+                ],
+                blindspots: [
+                    "Đôi khi quá khắt khe với bản thân và người khác, dễ tỏ ra lạnh lùng hoặc xa cách.",
+                    "Có xu hướng coi nhẹ yếu tố cảm xúc trong các quyết định liên quan đến con người."
+                ],
+                work: "Bạn tỏa sáng ở những vị trí đòi hỏi tầm nhìn chiến lược, giải quyết vấn đề phức tạp và quyền tự chủ cao. Bạn ghét sự rườm rà hành chính và những cuộc họp thiếu trọng tâm.",
+                relationships: "Bạn ít bạn nhưng rất chất lượng. Trong tình cảm, bạn không giỏi nói lời hoa mỹ nhưng thể hiện sự trân trọng bằng hành động thiết thực và sự trung thành tuyệt đối.",
+                advice: "Hãy cho phép bản thân chậm lại để lắng nghe cảm xúc của người khác—không phải mọi vấn đề trong cuộc sống đều cần được 'sửa chữa' bằng logic."
+            },
+            "INTP": {
+                title: "Nhà Tư Tưởng Độc Lập",
+                group: "Nhóm Nhà Phân Tích (NT)",
+                tagline: "Trí tò mò vô tận, yêu sự thật khách quan và luôn tìm kiếm những mô hình tư duy mới.",
+                core: "Thế giới nội tâm của bạn là một phòng thí nghiệm ý tưởng không bao giờ tắt đèn. Bạn bị cuốn hút bởi sự logic, các nghịch lý và những câu hỏi chưa có lời giải, luôn muốn hiểu 'tại sao' mọi thứ lại vận hành như vậy.",
+                strengths: [
+                    "Khả năng phân tích đa chiều, phát hiện lỗ hổng logic cực nhanh.",
+                    "Tư duy cởi mở, sáng tạo và không bị trói buộc bởi các quy tắc truyền thống.",
+                    "Bình tĩnh và khách quan ngay cả trong những tình huống hỗn loạn."
+                ],
+                blindspots: [
+                    "Dễ rơi vào trạng thái 'phân tích quá mức' (overthinking) dẫn đến trì hoãn hành động.",
+                    "Có thể vô tình bỏ quên các nhu cầu thực tế hàng ngày hoặc cảm xúc của người thân."
+                ],
+                work: "Bạn phù hợp với môi trường nghiên cứu, công nghệ, sáng tạo giải pháp hoặc những nơi khuyến khích tư duy phản biện và không gò bó giờ giấc cứng nhắc.",
+                relationships: "Bạn cần một không gian riêng tư đủ rộng để nạp lại năng lượng. Bạn trân trọng những người bạn đồng hành thông minh, tôn trọng sự độc lập và không kiểm soát.",
+                advice: "Một ý tưởng hoàn hảo trong đầu không có giá trị bằng một phiên bản chưa hoàn hảo nhưng được đưa ra thực tế. Hãy tập thói quen chốt hạ và hành động sớm hơn."
+            },
+            "ENTJ": {
+                title: "Nhà Điều Hành Bản Lĩnh",
+                group: "Nhóm Nhà Phân Tích (NT)",
+                tagline: "Quyết đoán, truyền cảm hứng bằng hành động và sinh ra để dẫn dắt tập thể vượt qua thử thách.",
+                core: "Bạn nhìn cuộc sống như một bàn cờ lớn đầy cơ hội để chinh phục và kiến tạo. Với ý chí mạnh mẽ và tư duy tổ chức sắc sảo, bạn có khả năng biến những tầm nhìn tham vọng thành kết quả cụ thể.",
+                strengths: [
+                    "Tố chất lãnh đạo bẩm sinh, dám chịu trách nhiệm và ra quyết định dứt khoát.",
+                    "Khả năng nhìn thấy bức tranh lớn đồng thời biết cách huy động nguồn lực hiệu quả.",
+                    "Tự tin, thẳng thắn và không ngại đối diện với xung đột để tìm ra chân lý."
+                ],
+                blindspots: [
+                    "Dễ trở nên áp đặt, thiếu kiên nhẫn với những người làm việc chậm hoặc quá nhạy cảm.",
+                    "Có nguy cơ kiệt sức vì luôn tự đặt mình vào guồng quay mục tiêu không ngừng nghỉ."
+                ],
+                work: "Bạn phát huy tối đa năng lực ở vai trò quản lý, khởi nghiệp, hoạch định chiến lược hoặc dẫn dắt các dự án chuyển đổi quy mô lớn.",
+                relationships: "Bạn tìm kiếm một người bạn đời ngang tầm—người có chính kiến, độc lập và cùng chia sẻ khát vọng phát triển. Bạn bảo vệ và đầu tư nghiêm túc cho những người mình yêu thương.",
+                advice: "Sức mạnh thực sự của người dẫn đầu không chỉ nằm ở tốc độ tiến về phía trước, mà còn ở khả năng lắng nghe và nâng đỡ những người đi cùng."
+            },
+            "ENTP": {
+                title: "Người Kiến Tạo Đột Phá",
+                group: "Nhóm Nhà Phân Tích (NT)",
+                tagline: "Nhanh nhạy, dí dỏm và luôn tìm ra lối đi mới ở nơi người khác thấy ngõ cụt.",
+                core: "Bạn sống bằng nguồn năng lượng của những ý tưởng táo bạo và các cuộc tranh luận trí tuệ. Bạn thích thử thách các giới hạn cũ kỹ, lật ngược vấn đề dưới nhiều góc độ để khám phá những giải pháp không ai ngờ tới.",
+                strengths: [
+                    "Tư duy phản ứng cực nhanh, sáng tạo không giới hạn và ứng biến linh hoạt.",
+                    "Khả năng giao tiếp lôi cuốn, hài hước và thuyết phục người khác bằng góc nhìn mới mẻ.",
+                    "Không sợ thất bại, coi mỗi sai lầm là một dữ liệu thú vị để thử nghiệm tiếp."
+                ],
+                blindspots: [
+                    "Dễ chán nản khi dự án bước vào giai đoạn duy trì chi tiết, lặp đi lặp lại.",
+                    "Đôi khi tranh luận chỉ vì thích thắng thua trí tuệ mà vô tình làm tổn thương đối phương."
+                ],
+                work: "Bạn tỏa sáng trong lĩnh vực đổi mới sáng tạo, chiến lược thương hiệu, khởi nghiệp, tư vấn hoặc bất kỳ môi trường năng động nào cho phép bạn liên tục giải bài toán mới.",
+                relationships: "Bạn mang lại sự tươi mới, bất ngờ và những cuộc trò chuyện bất tận cho mối quan hệ. Bạn cần một người bạn đồng hành cởi mở, hài hước và không quá cứng nhắc.",
+                advice: "Tài năng khởi xướng của bạn rất tuyệt vời, nhưng thành tựu lớn chỉ đến khi bạn rèn luyện sự kỷ luật để đi nốt 20% chặng đường cuối cùng."
+            },
+            "INFJ": {
+                title: "Người Dẫn Đường Thấu Cảm",
+                group: "Nhóm Nhà Ngoại Giao (NF)",
+                tagline: "Sâu sắc, giàu trực giác và luôn khao khát tạo ra những giá trị ý nghĩa cho con người.",
+                core: "Bạn sở hữu một thế giới nội tâm phong phú cùng khả năng thấu thị tâm lý người khác một cách đáng kinh ngạc. Bạn không chỉ quan tâm đến những gì đang diễn ra bề nổi, mà luôn tìm kiếm ý nghĩa nhân văn sâu xa phía sau.",
+                strengths: [
+                    "Khả năng thấu cảm sâu sắc kết hợp với trực giác nhạy bén về bản chất con người.",
+                    "Sống có lý tưởng, kiên định với hệ giá trị đạo đức và luôn muốn giúp đỡ người khác phát triển.",
+                    "Khả năng lắng nghe chân thành, khiến người đối diện cảm thấy an toàn để mở lòng."
+                ],
+                blindspots: [
+                    "Dễ hấp thụ cảm xúc tiêu cực của người xung quanh dẫn đến quá tải tinh thần.",
+                    "Thường giữ kín tổn thương của bản thân và có xu hướng 'cắt đứt im lặng' khi thất vọng."
+                ],
+                work: "Bạn phù hợp với các công việc liên quan đến tâm lý, giáo dục, viết lách, phát triển con người, thiết kế trải nghiệm hoặc các tổ chức tạo tác động xã hội.",
+                relationships: "Bạn khao khát sự kết nối tâm hồn sâu sắc thay vì những mối quan hệ xã giao hời hợt. Bạn tận tụy, tinh tế và luôn đặt chất lượng tình cảm lên hàng đầu.",
+                advice: "Hãy học cách thiết lập ranh giới cảm xúc lành mạnh. Bạn không thể sưởi ấm cho cả thế giới nếu chính ngọn lửa bên trong bạn đang cạn kiệt."
+            },
+            "INFP": {
+                title: "Người Chữa Lành Lý Tưởng",
+                group: "Nhóm Nhà Ngoại Giao (NF)",
+                tagline: "Chân thành, giàu trí tưởng tượng và luôn sống trung thực với tiếng nói trái tim.",
+                core: "Bạn được dẫn dắt bởi một la bàn giá trị nội tâm vững vàng và lòng trắc ẩn sâu sắc. Bạn nhìn thế giới qua lăng kính của sự tử tế, nghệ thuật và tiềm năng tốt đẹp ẩn giấu bên trong mỗi con người.",
+                strengths: [
+                    "Lòng trắc ẩn chân thành, không phán xét và luôn tôn trọng cá tính riêng của mỗi người.",
+                    "Trí tưởng tượng phong phú, khả năng biểu đạt cảm xúc tinh tế qua ngôn từ hoặc nghệ thuật.",
+                    "Trung thành tuyệt đối với lý tưởng sống và những người mình thực sự trân quý."
+                ],
+                blindspots: [
+                    "Dễ bị tổn thương trước những lời chỉ trích gay gắt hoặc môi trường cạnh tranh khốc liệt.",
+                    "Có xu hướng lý tưởng hóa thực tế, dễ thất vọng hoặc thu mình lại khi cuộc sống quá phũ phàng."
+                ],
+                work: "Bạn phát triển tốt nhất ở môi trường nhân văn, ít tính chính trị công sở, nơi bạn được tự do sáng tạo, viết lách, tư vấn tâm lý hoặc làm công việc mang lại ý nghĩa tinh thần.",
+                relationships: "Trong tình yêu và tình bạn, bạn ấm áp, sâu sắc và luôn nhớ những chi tiết nhỏ nhất về người kia. Bạn cần sự chân thành tuyệt đối và sự tôn trọng không gian cảm xúc.",
+                advice: "Đừng giữ mãi những điều bạn mong muốn ở trong lòng rồi hy vọng người khác tự hiểu—hãy dũng cảm nói lên nhu cầu của mình một cách nhẹ nhàng nhưng rõ ràng."
+            },
+            "ENFJ": {
+                title: "Người Truyền Lửa Kết Nối",
+                group: "Nhóm Nhà Ngoại Giao (NF)",
+                tagline: "Ấm áp, lôi cuốn và có khả năng đánh thức phiên bản tốt nhất ở những người xung quanh.",
+                core: "Bạn là chất keo gắn kết mọi người bằng sự chân thành và nguồn năng lượng tích cực tự nhiên. Bạn nhìn thấy tiềm năng tỏa sáng ở người khác ngay cả khi chính họ còn đang nghi ngờ bản thân.",
+                strengths: [
+                    "Khả năng giao tiếp truyền cảm hứng, thấu hiểu tâm lý đám đông và từng cá nhân.",
+                    "Tinh thần trách nhiệm cao, tận tâm hỗ trợ và dẫn dắt tập thể cùng tiến bộ.",
+                    "Khéo léo trong việc hóa giải mâu thuẫn và xây dựng văn hóa tích cực."
+                ],
+                blindspots: [
+                    "Thường đặt nhu cầu của người khác lên trên bản thân cho đến khi kiệt sức.",
+                    "Dễ tự trách mình quá mức khi một mối quan hệ hoặc kế hoạch chung không như ý."
+                ],
+                work: "Bạn tỏa sáng trong vai trò lãnh đạo đội ngũ, đào tạo, nhân sự, truyền thông, quan hệ công chúng hoặc cố vấn phát triển cá nhân.",
+                relationships: "Bạn yêu hết mình, chu đáo và luôn chủ động vun đắp cho mối quan hệ. Bạn cần một người bạn đời biết trân trọng sự cho đi của bạn và nhắc bạn chăm sóc chính mình.",
+                advice: "Việc nói 'không' để bảo vệ sức khỏe tinh thần của bản thân không phải là ích kỷ—đó là điều kiện tiên quyết để bạn tiếp tục lan tỏa năng lượng tích cực."
+            },
+            "ENFP": {
+                title: "Người Khơi Nguồn Cảm Hứng",
+                group: "Nhóm Nhà Ngoại Giao (NF)",
+                tagline: "Nhiệt huyết, tự do và luôn nhìn thấy những điều kỳ diệu trong từng khoảnh khắc.",
+                core: "Bạn mang trong mình nguồn năng lượng rạng rỡ của sự tò mò và lòng yêu đời. Với bạn, cuộc sống không chỉ là chuỗi ngày lặp lại mà là hành trình kết nối những tâm hồn đồng điệu và khám phá vô vàn khả năng mới.",
+                strengths: [
+                    "Nguồn năng lượng tích cực dồi dào, khả năng lan tỏa niềm vui và khơi dậy sáng tạo.",
+                    "Thấu cảm tự nhiên, dễ dàng kết nối với nhiều kiểu người từ các nền tảng khác nhau.",
+                    "Linh hoạt, giàu ý tưởng và luôn tìm ra góc nhìn lạc quan trong nghịch cảnh."
+                ],
+                blindspots: [
+                    "Dễ phân tán sự tập trung khi có quá nhiều ý tưởng hấp dẫn xuất hiện cùng lúc.",
+                    "Khó chịu với các quy trình gò bó, giấy tờ chi tiết hoặc sự kiểm soát chặt chẽ."
+                ],
+                work: "Bạn bùng nổ ở những môi trường sáng tạo, marketing, truyền thông, tổ chức sự kiện, nghệ thuật hoặc những công việc đòi hỏi sự tương tác con người đa dạng.",
+                relationships: "Bạn nồng nhiệt, chân thành và luôn mang lại tiếng cười cho người bên cạnh. Bạn tìm kiếm một mối quan hệ có chiều sâu tinh thần nhưng vẫn giữ được sự tự do khám phá.",
+                advice: "Hãy chọn ra 1–2 ưu tiên quan trọng nhất tại một thời điểm và đi đến tận cùng—sự tập trung sẽ biến nguồn cảm hứng của bạn thành thành tựu rực rỡ."
+            },
+            "ISTJ": {
+                title: "Người Giữ Vững Chuẩn Mực",
+                group: "Nhóm Nhà Bảo Vệ (SJ)",
+                tagline: "Đáng tin cậy, kỷ luật và là điểm tựa vững chắc trong mọi hoàn cảnh biến động.",
+                core: "Bạn đề cao sự trung thực, trách nhiệm và giá trị của sự bền bỉ. Khi người khác còn đang bàn tán về lý thuyết, bạn đã âm thầm bắt tay vào thực hiện từng bước một cách chính xác và chuẩn mực nhất.",
+                strengths: [
+                    "Tinh thần trách nhiệm cực cao: đã hứa là làm, đã nhận việc là hoàn thành trọn vẹn.",
+                    "Tư duy thực tế, tỉ mỉ, quản lý thời gian và nguồn lực vô cùng khoa học.",
+                    "Bình tĩnh, đáng tin cậy và luôn giữ vững nguyên tắc trước cám dỗ."
+                ],
+                blindspots: [
+                    "Đôi khi quá cứng nhắc với các quy tắc cũ, chậm thích nghi với những thay đổi đột ngột.",
+                    "Khó bộc lộ cảm xúc bằng lời nói, dễ bị hiểu lầm là khô khan hoặc bảo thủ."
+                ],
+                work: "Bạn xuất sắc trong các lĩnh vực quản trị vận hành, tài chính, pháp lý, kiểm toán, kỹ thuật hoặc bất kỳ vị trí nào đòi hỏi độ chính xác và sự tin cậy tuyệt đối.",
+                relationships: "Bạn coi trọng cam kết lâu dài và sự ổn định. Bạn thể hiện tình yêu qua sự chăm lo chu toàn từng việc nhỏ nhặt hàng ngày thay vì những lời hứa suông.",
+                advice: "Thế giới luôn vận động; hãy thử mở lòng đón nhận một vài cách làm mới mẻ ngay cả khi chúng chưa có tiền lệ—bạn có thể sẽ bất ngờ với hiệu quả mang lại."
+            },
+            "ISFJ": {
+                title: "Người Chăm Sóc Tận Tâm",
+                group: "Nhóm Nhà Bảo Vệ (SJ)",
+                tagline: "Ấm áp, chu đáo và luôn âm thầm mang lại sự bình yên cho những người xung quanh.",
+                core: "Bạn sở hữu trái tim nhân hậu cùng trí nhớ tuyệt vời về những điều khiến người khác hạnh phúc. Bạn không thích phô trương công lao của mình, nhưng sự hiện diện của bạn luôn khiến mọi người cảm thấy được che chở.",
+                strengths: [
+                    "Sự tận tụy, chu đáo và khả năng quan sát tinh tế những nhu cầu chưa nói thành lời của người khác.",
+                    "Làm việc cẩn trọng, kiên nhẫn và luôn giữ chữ tín trong mọi cam kết.",
+                    "Tạo dựng môi trường sống và làm việc hài hòa, ấm áp và ổn định."
+                ],
+                blindspots: [
+                    "Hay né tránh xung đột trực diện, dẫn đến việc âm thầm chịu đựng ấm ức một mình.",
+                    "Khó từ chối lời nhờ vả của người khác dù bản thân đang quá tải."
+                ],
+                work: "Bạn tỏa sáng trong lĩnh vực chăm sóc sức khỏe, giáo dục, hành chính nhân sự, dịch vụ khách hàng cao cấp hoặc quản lý điều phối.",
+                relationships: "Bạn là người bạn đời, người bạn thân thủy chung và tận tụy bậc nhất. Bạn trân trọng những giá trị gia đình và luôn nỗ lực giữ gìn sự ấm êm.",
+                advice: "Sự tử tế của bạn rất đáng quý, nhưng hãy dành sự quan tâm tương tự cho chính bản thân mình và học cách từ chối những yêu cầu vượt quá giới hạn."
+            },
+            "ESTJ": {
+                title: "Nhà Tổ Chức Thực Tiễn",
+                group: "Nhóm Nhà Bảo Vệ (SJ)",
+                tagline: "Minh bạch, hiệu quả và có khả năng đưa mọi sự hỗn loạn trở về trật tự.",
+                core: "Bạn tin vào sức mạnh của kỷ luật, sự rõ ràng và hành động thực tế. Bạn không thích sự mơ hồ hay trì hoãn; với bạn, cách tốt nhất để tôn trọng mọi người là làm việc minh bạch và đạt kết quả cụ thể.",
+                strengths: [
+                    "Khả năng tổ chức, phân công công việc và điều hành quy trình cực kỳ hiệu quả.",
+                    "Thẳng thắn, trung thực, quyết đoán và luôn đứng ra bảo vệ trật tự chung.",
+                    "Thực tế, bền bỉ và không ngại gánh vác những trách nhiệm nặng nề."
+                ],
+                blindspots: [
+                    "Đôi khi quá chú trọng vào quy chuẩn và hiệu suất mà vô tình bỏ qua cảm xúc cá nhân của đồng đội.",
+                    "Có xu hướng tin rằng cách làm truyền thống của mình là chuẩn xác nhất."
+                ],
+                work: "Bạn phát huy tối đa thế mạnh trong quản lý dự án, điều hành doanh nghiệp, tài chính ngân hàng, quản trị chuỗi cung ứng hoặc thực thi pháp luật.",
+                relationships: "Bạn rõ ràng, đáng tin cậy và luôn là trụ cột vững vàng cho gia đình, bạn bè. Bạn thích những hoạt động gắn kết thực tế và tôn trọng lời hứa.",
+                advice: "Trước khi đưa ra đánh giá hoặc chỉ đạo, hãy dành vài giây đặt mình vào vị trí cảm xúc của người đối diện—sự mềm dẻo sẽ giúp uy tín của bạn tăng lên gấp bội."
+            },
+            "ESFJ": {
+                title: "Người Gắn Kết Cộng Đồng",
+                group: "Nhóm Nhà Bảo Vệ (SJ)",
+                tagline: "Nhiệt tình, hiếu khách và luôn biết cách khiến mọi người cảm thấy mình thuộc về nơi này.",
+                core: "Bạn lấy niềm vui từ việc chăm lo và kết nối mọi người xung quanh. Nhạy bén với bầu không khí xã hội và luôn chu đáo trong từng cử chỉ, bạn biến những tập thể rời rạc thành một gia đình gắn bó.",
+                strengths: [
+                    "Kỹ năng giao tiếp xã hội khéo léo, thân thiện và tạo thiện cảm ngay từ lần gặp đầu tiên.",
+                    "Tinh thần hợp tác cao, chu đáo và luôn sẵn lòng hỗ trợ đồng đội.",
+                    "Có tổ chức, thực tế và giữ gìn tốt các giá trị kết nối truyền thống."
+                ],
+                blindspots: [
+                    "Quá bận tâm đến ánh nhìn và sự đánh giá của người khác, dễ buồn khi không được ghi nhận.",
+                    "Có xu hướng né tránh những cuộc đối thoại thẳng thắn nhưng gây mất lòng."
+                ],
+                work: "Bạn tỏa sáng trong các lĩnh vực quản trị nhân sự, chăm sóc khách hàng, tổ chức sự kiện, giáo dục, y tế hoặc kinh doanh dựa trên xây dựng mối quan hệ.",
+                relationships: "Bạn nồng nhiệt, quan tâm sâu sát và luôn nhớ những dịp đặc biệt của người thân. Bạn cần một mối quan hệ rõ ràng, ấm áp và có sự phản hồi tình cảm tích cực.",
+                advice: "Bạn không thể làm hài lòng tất cả mọi người cùng một lúc. Hãy đặt niềm tin vào giá trị thật của bản thân thay vì phụ thuộc vào lời khen từ bên ngoài."
+            },
+            "ISTP": {
+                title: "Nghệ Nhân Giải Quyết Vấn Đề",
+                group: "Nhóm Nhà Thám Hiểm (SP)",
+                tagline: "Điềm tĩnh, thực tế và bậc thầy trong việc xử lý các tình huống khủng hoảng bất ngờ.",
+                core: "Bạn quan sát thế giới với đôi mắt sắc bén và đôi tay khéo léo. Bạn không thích nói nhiều về lý thuyết suông mà thích trực tiếp tháo gỡ, thử nghiệm và tìm ra cách vận hành tối ưu nhất trong thực tế.",
+                strengths: [
+                    "Bình tĩnh tuyệt đối dưới áp lực cao, phản ứng nhanh và xử lý sự cố cực kỳ gọn gàng.",
+                    "Tư duy logic thực tiễn, tự lập và không dễ bị cuốn theo tâm lý đám đông.",
+                    "Linh hoạt, thích nghi nhanh và tôn trọng không gian tự do của người khác."
+                ],
+                blindspots: [
+                    "Khó chia sẻ suy nghĩ và cảm xúc sâu kín, đôi khi khiến người thân cảm thấy khó đoán.",
+                    "Dễ mất hứng thú với những cam kết dài hạn nếu cảm thấy bị trói buộc tự do."
+                ],
+                work: "Bạn phù hợp với kỹ thuật, công nghệ thông tin, phân tích dữ liệu thực chiến, vận hành hệ thống, thiết kế sản phẩm hoặc các công việc đòi hỏi kỹ năng chuyên môn sắc bén.",
+                relationships: "Bạn không thích sự kiểm soát hay những cuộc cãi vã cảm tính. Bạn thể hiện tình cảm qua sự đồng hành thực tế, tôn trọng sự độc lập và sẵn sàng có mặt khi người kia gặp khó khăn.",
+                advice: "Những người yêu thương bạn không thể đọc được suy nghĩ của bạn—hãy thỉnh thoảng chia sẻ cảm nhận của mình bằng lời nói để họ cảm thấy gần gũi hơn."
+            },
+            "ISFP": {
+                title: "Nghệ Sĩ Tâm Hồn Tự Do",
+                group: "Nhóm Nhà Thám Hiểm (SP)",
+                tagline: "Tinh tế, khiêm nhường và cảm nhận vẻ đẹp cuộc sống bằng tất cả giác quan.",
+                core: "Bạn sống trọn vẹn cho hiện tại với một tâm hồn nhạy cảm, giàu thẩm mỹ và không thích sự giả tạo. Bạn không tìm cách áp đặt quan điểm lên ai, mà lặng lẽ thể hiện bản sắc riêng qua hành động và sự sáng tạo của mình.",
+                strengths: [
+                    "Gu thẩm mỹ tinh tế, nhạy bén với cảm xúc, màu sắc, âm thanh và không khí xung quanh.",
+                    "Chân thành, dịu dàng, khoan dung và luôn tôn trọng tự do cá nhân của người khác.",
+                    "Linh hoạt, sống thực tế và biết tận hưởng những niềm vui giản dị mỗi ngày."
+                ],
+                blindspots: [
+                    "Dễ né tránh việc lập kế hoạch dài hạn hoặc các vấn đề tài chính, hành chính khô khan.",
+                    "Thường giữ nỗi buồn trong lòng và dễ rút lui khi gặp áp lực hoặc xung đột gay gắt."
+                ],
+                work: "Bạn phát huy tốt nhất trong thiết kế, nghệ thuật, nhiếp ảnh, thời trang, chăm sóc sức khỏe, ẩm thực hoặc môi trường làm việc tự do, tôn trọng cá tính sáng tạo.",
+                relationships: "Bạn ấm áp, tinh tế và luôn lắng nghe không phán xét. Bạn cần một người bạn đồng hành dịu dàng, chân thành và không ép buộc bạn vào những khuôn mẫu cứng nhắc.",
+                advice: "Tài năng và sự tử tế của bạn xứng đáng được nhìn thấy nhiều hơn—đừng ngại bước ra khỏi vùng an toàn để khẳng định tiếng nói của chính mình."
+            },
+            "ESTP": {
+                title: "Người Chinh Phục Thực Chiến",
+                group: "Nhóm Nhà Thám Hiểm (SP)",
+                tagline: "Năng động, nhạy bén và luôn biến cơ hội thành hành động ngay tức khắc.",
+                core: "Bạn là người của hành động và những trải nghiệm sống động. Trong khi người khác còn đang cân nhắc rủi ro trên giấy, bạn đã lao vào thực tế, nắm bắt nhịp điệu tình huống và xoay chuyển cục diện một cách ngoạn mục.",
+                strengths: [
+                    "Khả năng đọc vị tình huống và con người cực nhanh trong giao tiếp thực tế.",
+                    "Táo bạo, tràn đầy năng lượng, ứng biến linh hoạt và không ngại thử thách.",
+                    "Thực tế, thẳng thắn và có khả năng thuyết phục, đàm phán đầy cuốn hút."
+                ],
+                blindspots: [
+                    "Đôi khi hành động quá nhanh trước khi cân nhắc hết hệ quả dài hạn.",
+                    "Dễ cảm thấy ngột ngạt với những công việc bàn giấy lặp lại hoặc lý thuyết trừu tượng."
+                ],
+                work: "Bạn bùng nổ trong kinh doanh, đàm phán thương mại, đầu tư, marketing thực chiến, quản lý khủng hoảng, thể thao hoặc khởi nghiệp.",
+                relationships: "Bạn mang đến sự sôi nổi, hào phóng và những trải nghiệm thú vị cho mối quan hệ. Bạn thích sự rõ ràng, vui vẻ và không thích những suy diễn phức tạp.",
+                advice: "Tốc độ là lợi thế lớn của bạn, nhưng thỉnh thoảng hãy dừng lại vài phút để nhìn bản đồ tổng thể—điều đó sẽ giúp bạn tránh những cú rẽ tốn sức không cần thiết."
+            },
+            "ESFP": {
+                title: "Ngôi Sao Lan Tỏa Năng Lượng",
+                group: "Nhóm Nhà Thám Hiểm (SP)",
+                tagline: "Rạng rỡ, hào phóng và luôn biết cách biến mọi khoảnh khắc bình thường thành niềm vui.",
+                core: "Bạn yêu cuộc sống, yêu con người và sở hữu khả năng kỳ diệu trong việc khuấy động bầu không khí ở bất cứ nơi đâu bạn xuất hiện. Bạn thực tế, ấm áp và luôn sẵn sàng sẻ chia nguồn năng lượng tích cực với mọi người.",
+                strengths: [
+                    "Khả năng kết nối tự nhiên, hài hước, cởi mở và mang lại niềm vui cho tập thể.",
+                    "Nhạy bén với cảm xúc và nhu cầu thực tế của người đối diện ngay tại thời điểm đó.",
+                    "Linh hoạt, lạc quan và không ngại thử nghiệm những trải nghiệm mới mẻ."
+                ],
+                blindspots: [
+                    "Dễ bị cuốn theo niềm vui trước mắt mà trì hoãn các kế hoạch dài hạn hoặc kỷ luật tài chính.",
+                    "Nhạy cảm với sự chỉ trích và dễ chán nản khi phải làm việc một mình quá lâu."
+                ],
+                work: "Bạn tỏa sáng trong lĩnh vực giải trí, truyền thông, quan hệ khách hàng, du lịch, tổ chức sự kiện, bán hàng hoặc các công việc đòi hỏi sự tương tác sống động.",
+                relationships: "Bạn nồng nhiệt, hào phóng và luôn muốn người mình yêu thương được vui vẻ. Bạn cần một mối quan hệ đầy ắp tiếng cười, sự đồng hành và những trải nghiệm chung.",
+                advice: "Hãy giữ trọn ngọn lửa nhiệt huyết của bạn, đồng thời xây dựng một vài thói quen kỷ luật nhỏ mỗi ngày để tạo bệ phóng vững chắc cho tương lai."
+            }
+        };
+
+        // Trạng thái ứng dụng
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(QUESTIONS.length).fill(null); // Lưu index của option được chọn (0 hoặc 1)
+        let currentResultSummary = "";
+
+        // Tham chiếu DOM
+        const introScreen = document.getElementById("intro-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+
+        /**
+         * Bắt đầu bài trắc nghiệm
+         */
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(QUESTIONS.length).fill(null);
+
+            introScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+
+            renderQuestion();
+        }
+
+        /**
+         * Hiển thị câu hỏi hiện tại với hiệu ứng chuyển mượt
+         */
+        function renderQuestion() {
+            const q = QUESTIONS[currentQuestionIndex];
+            const total = QUESTIONS.length;
+            const progress = Math.round(((currentQuestionIndex + 1) / total) * 100);
+
+            // Cập nhật thanh tiến trình & thông tin phụ
+            document.getElementById("question-counter").textContent = `Câu hỏi ${currentQuestionIndex + 1} / ${total}`;
+            document.getElementById("axis-badge").textContent = q.axisName;
+            document.getElementById("progress-percent").textContent = `${progress}%`;
+            document.getElementById("progress-bar").style.width = `${progress}%`;
+
+            // Kích hoạt lại animation cho khung câu hỏi
+            const container = document.getElementById("question-container");
+            container.classList.remove("fade-slide-enter");
+            void container.offsetWidth; // Trigger reflow
+            container.classList.add("fade-slide-enter");
+
+            document.getElementById("situation-context").textContent = `Tình huống • ${q.context}`;
+            document.getElementById("question-text").textContent = q.question;
+
+            // Render các lựa chọn
+            const optionsList = document.getElementById("options-list");
+            optionsList.innerHTML = "";
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                const labelChar = idx === 0 ? "A" : "B";
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectOption(idx);
+                btn.className = `option-card w-full text-left p-5 sm:p-6 rounded-2xl border-2 flex items-start gap-4 cursor-pointer ${
+                    isSelected
+                        ? "border-indigo-600 bg-indigo-50/70 shadow-md shadow-indigo-100"
+                        : "border-slate-200/80 bg-white hover:border-indigo-300 hover:bg-slate-50/60"
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 transition-colors ${
+                        isSelected
+                            ? "bg-indigo-600 text-white"
+                            : "bg-slate-100 text-slate-600"
+                    }">
+                        ${labelChar}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium leading-relaxed ${
+                        isSelected ? "text-slate-900" : "text-slate-700"
+                    }">
+                        ${opt.text}
+                    </span>
+                `;
+
+                optionsList.appendChild(btn);
+            });
+
+            // Cập nhật trạng thái nút Quay lại
+            const prevBtn = document.getElementById("prev-btn");
+            prevBtn.disabled = currentQuestionIndex === 0;
+        }
+
+        /**
+         * Xử lý khi người dùng chọn một phương án
+         */
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            renderQuestion(); // Hiển thị trạng thái đã chọn ngay lập tức
+
+            // Tự động chuyển sang câu tiếp theo sau độ trễ ngắn để tạo cảm giác phản hồi mượt
+            setTimeout(() => {
+                if (currentQuestionIndex < QUESTIONS.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    calculateAndShowResults();
+                }
+            }, 260);
+        }
+
+        /**
+         * Quay lại câu hỏi trước đó
+         */
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        /**
+         * Tính toán điểm số trên 4 trục và xác định nhóm tính cách
+         */
+        function calculateAndShowResults() {
+            const scores = {
+                E: 0, I: 0,
+                S: 0, N: 0,
+                T: 0, F: 0,
+                J: 0, P: 0
+            };
+
+            QUESTIONS.forEach((q, idx) => {
+                const selectedIdx = userAnswers[idx];
+                if (selectedIdx !== null) {
+                    const chosen = q.options[selectedIdx];
+                    scores[chosen.trait] += chosen.weight;
+                }
+            });
+
+            // Tính phần trăm chuẩn hóa trên từng trục (tổng mỗi trục là 100 điểm)
+            const pctE = scores.E;
+            const pctI = 100 - pctE;
+
+            const pctS = scores.S;
+            const pctN = 100 - pctS;
+
+            const pctT = scores.T;
+            const pctF = 100 - pctT;
+
+            const pctJ = scores.J;
+            const pctP = 100 - pctJ;
+
+            // Xác định mã 4 chữ cái
+            const typeCode =
+                (pctE >= pctI ? "E" : "I") +
+                (pctS >= pctN ? "S" : "N") +
+                (pctT >= pctF ? "T" : "F") +
+                (pctJ >= pctP ? "J" : "P");
+
+            const profile = PERSONALITY_PROFILES[typeCode];
+
+            // Hiển thị thông tin tổng quan
+            document.getElementById("result-group-tag").textContent = profile.group;
+            document.getElementById("result-code-badge").textContent = typeCode;
+            document.getElementById("result-title").textContent = profile.title;
+            document.getElementById("result-tagline").textContent = `"${profile.tagline}"`;
+            document.getElementById("result-core").textContent = profile.core;
+
+            // Render 4 thanh biểu đồ trục tính cách
+            const axesData = [
+                {
+                    title: "Năng Lượng",
+                    leftLabel: "Hướng Ngoại (E)",
+                    rightLabel: "Hướng Nội (I)",
+                    leftPct: pctE,
+                    rightPct: pctI,
+                    colorClass: "from-indigo-500 to-blue-500",
+                    textClass: "text-indigo-600"
+                },
+                {
+                    title: "Nhận Thức",
+                    leftLabel: "Thực Tế (S)",
+                    rightLabel: "Trực Giác (N)",
+                    leftPct: pctS,
+                    rightPct: pctN,
+                    colorClass: "from-violet-500 to-purple-500",
+                    textClass: "text-violet-600"
+                },
+                {
+                    title: "Quyết Định",
+                    leftLabel: "Lý Trí (T)",
+                    rightLabel: "Cảm Xúc (F)",
+                    leftPct: pctT,
+                    rightPct: pctF,
+                    colorClass: "from-rose-500 to-pink-500",
+                    textClass: "text-rose-600"
+                },
+                {
+                    title: "Lối Sống",
+                    leftLabel: "Nguyên Tắc (J)",
+                    rightLabel: "Linh Hoạt (P)",
+                    leftPct: pctJ,
+                    rightPct: pctP,
+                    colorClass: "from-emerald-500 to-teal-500",
+                    textClass: "text-emerald-600"
+                }
+            ];
+
+            const axesContainer = document.getElementById("axes-bars");
+            axesContainer.innerHTML = "";
+
+            axesData.forEach(item => {
+                const isLeftDominant = item.leftPct >= item.rightPct;
+                const dominantLabel = isLeftDominant ? item.leftLabel : item.rightLabel;
+                const dominantValue = isLeftDominant ? item.leftPct : item.rightPct;
+
+                const row = document.createElement("div");
+                row.className = "space-y-1.5";
+                row.innerHTML = `
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <span class="font-semibold ${isLeftDominant ? item.textClass : 'text-slate-500'}">
+                            ${item.leftLabel} (${item.leftPct}%)
+                        </span>
+                        <span class="text-xs font-medium text-slate-400 hidden sm:inline">
+                            Thiên hướng: <strong class="text-slate-700">${dominantLabel}</strong>
+                        </span>
+                        <span class="font-semibold ${!isLeftDominant ? item.textClass : 'text-slate-500'}">
+                            (${item.rightPct}%) ${item.rightLabel}
+                        </span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex p-0.5">
+                        <div class="bar-fill h-full rounded-full bg-gradient-to-r ${item.colorClass}" style="width: 0%" data-target="${item.leftPct}%"></div>
+                    </div>
+                `;
+                axesContainer.appendChild(row);
+            });
+
+            // Render Điểm mạnh
+            const strengthsList = document.getElementById("result-strengths");
+            strengthsList.innerHTML = profile.strengths
+                .map(s => `<li class="flex items-start gap-2.5"><span class="text-emerald-500 font-bold mt-0.5">✓</span><span>${s}</span></li>`)
+                .join("");
+
+            // Render Điểm mù tâm lý
+            const blindspotsList = document.getElementById("result-blindspots");
+            blindspotsList.innerHTML = profile.blindspots
+                .map(b => `<li class="flex items-start gap-2.5"><span class="text-amber-500 font-bold mt-0.5">•</span><span>${b}</span></li>`)
+                .join("");
+
+            // Render Công việc, Mối quan hệ & Lời khuyên
+            document.getElementById("result-work").textContent = profile.work;
+            document.getElementById("result-relationships").textContent = profile.relationships;
+            document.getElementById("result-advice").textContent = profile.advice;
+
+            // Chuẩn bị văn bản tóm tắt để sao chép
+            currentResultSummary = [
+                `🧭 KẾT QUẢ TRẮC NGHIỆM TÍNH CÁCH: ${profile.title.toUpperCase()} (${typeCode})`,
+                `${profile.group}`,
+                `"${profile.tagline}"`,
+                ``,
+                `📊 CHỈ SỐ 4 TRỤC TÂM LÝ:`,
+                `• Hướng Ngoại (E) ${pctE}% — ${pctI}% Hướng Nội (I)`,
+                `• Thực Tế (S) ${pctS}% — ${pctN}% Trực Giác (N)`,
+                `• Lý Trí (T) ${pctT}% — ${pctF}% Cảm Xúc (F)`,
+                `• Nguyên Tắc (J) ${pctJ}% — ${pctP}% Linh Hoạt (P)`,
+                ``,
+                `✨ CỐT LÕI: ${profile.core}`,
+                `💡 LỜI KHUYÊN: ${profile.advice}`
+            ].join("\n");
+
+            // Chuyển sang màn hình kết quả
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            // Kích hoạt animation thanh biểu đồ sau khi hiển thị
+            setTimeout(() => {
+                document.querySelectorAll(".bar-fill").forEach(bar => {
+                    bar.style.width = bar.getAttribute("data-target");
+                });
+            }, 100);
+        }
+
+        /**
+         * Sao chép kết quả vào bộ nhớ tạm (Tương thích tốt với iframe)
+         */
+        function copyResult() {
+            if (!currentResultSummary) return;
+
+            const textarea = document.createElement("textarea");
+            textarea.value = currentResultSummary;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand("copy");
+                showToast("Đã sao chép bản phân tích tính cách của bạn!");
+            } catch (err) {
+                showToast("Không thể tự động sao chép, vui lòng thử lại.");
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        /**
+         * Hiển thị thông báo Toast mượt mà
+         */
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toast-message");
+            toastMsg.textContent = message;
+
+            toast.classList.remove("translate-y-20", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+
+            setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3000);
+        }
+
+        /**
+         * Làm lại bài trắc nghiệm từ đầu
+         */
+        function restartQuiz() {
+            resultScreen.classList.add("hidden");
+            introScreen.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>
